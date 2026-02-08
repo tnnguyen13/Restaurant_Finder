@@ -2,6 +2,7 @@
 
 import time
 from zip_code_check import check_zip_format
+from food_category import food_validity
 
 while True:
     print(f'Hello, welcome to the restaurant generator!\n')
@@ -25,11 +26,17 @@ while True:
         else:
             print("Not a valid zip code, please try again.\n")
 
-    food_type = input('Please enter the type of food you are interested in: ')
+    # food type
+    while True:
+        food_type = input('Please enter the type of food you are interested in: ')
+        if food_validity(food_type.lower()):
+            break
+        else: print("Not a valid food type, please try again.\n")
+
 
     # run food type check to ensure valid
 
-    print(f'[HOLD] Finding {food_type} in your zip code of {zip_code}\n')
+    print(f'\n[HOLD] Finding {food_type} in your zip code of {zip_code}\n')
     time.sleep(3)
     print(f'[HOLD] Found some restaurants! Let me rank them for you...\n')
     time.sleep(3)
