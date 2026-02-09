@@ -5,6 +5,7 @@ from zip_code_check import check_zip_format
 from food_category import food_validity, food_types
 from google_maps_api import find_restaurants
 import json
+from help import help
 
 while True:
     print(f'Hello, welcome to the restaurant generator!\n')
@@ -14,7 +15,7 @@ while True:
     choice = input('Your choice (or press Enter to continue): ')
 
     if choice.lower() == 'help':
-        print('manual')
+        help()
         continue
     if choice == '2':
         print(f'Thanks for trying it out, hope you try this again later!')

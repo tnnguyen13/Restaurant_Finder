@@ -1,0 +1,9 @@
+This generator takes a provided zip code, checks it for validity, then converts it to a latitude/longitude within
+that area. It then takes a provided food type and sends both values as a query to the Google Places API. The API will return
+a list of restaurants, with their Google Places rating, and the restaurant's address. Because the API does not
+sort by Google rating, this generator will then sort the restaurants, then provide the top 5 restaurants.
+
+
+Hello, welcome to the recommended restaurant generator!
+If you would like to read a description of how the program works, please type "Help".
+If you did not wish to use this, please type "2", and the program will be closed.
