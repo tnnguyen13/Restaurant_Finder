@@ -4,6 +4,7 @@ import time
 from zip_code_check import check_zip_format
 from food_category import food_validity, food_types
 from google_maps_api import find_restaurants
+import json
 
 while True:
     print(f'Hello, welcome to the restaurant generator!\n')
@@ -47,7 +48,26 @@ while True:
     print(f'\n[HOLD] Finding {food_type} in your zip code of {zip_code}\n')
     time.sleep(3)
     results = find_restaurants(zip_code, food_type)
-    print(results)
     print(f'[HOLD] Found some restaurants! Let me rank them for you...\n')
     time.sleep(3)
+    print(f'Here are the top restaurants that we found: ')
+    for idx, restaurant in enumerate(results["results"], start=1):
+        name = restaurant.get("name", "N/A")
+        rating = restaurant.get("rating", "N/A")
+        address = restaurant.get("address", "N/A")
+        print(f"{name} | {rating} | {address} ")
+
+    json_file = input(f'Would you like to save this to a json? (y/n): ')
+    if json_file.lower() == 'y':
+        filename = f'restaurants_{zip_code}_{food_type}.json'
+        with open(filename, 'w') as f:
+            json.dump(results, f, indent=2)
+        print(f"\nResults saved to {filename}\n")
+
+    repeat = input("Do you want to try again? (y/n): ")
+    if repeat.lower() == 'n':
+        print(f'Thanks for trying it out, hope you try this again later!')
+        break
+
+
 
