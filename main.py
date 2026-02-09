@@ -2,7 +2,8 @@
 
 import time
 from zip_code_check import check_zip_format
-from food_category import food_validity
+from food_category import food_validity, food_types
+from google_maps_api import find_restaurants
 
 while True:
     print(f'Hello, welcome to the restaurant generator!\n')
@@ -21,23 +22,32 @@ while True:
     # zip code
     while True:
         zip_code = input("Please enter a U.S. zip code (Five digits only!): ")
-        if check_zip_format(zip_code):
+        if zip_code == '2':
+            print(f'Thanks for trying it out, hope you try this again later!')
+            exit()
+        elif check_zip_format(zip_code):
             break
         else:
             print("Not a valid zip code, please try again.\n")
 
-    # food type
+    # food type + sanity check to ensure a valid food type
     while True:
-        food_type = input('Please enter the type of food you are interested in: ')
+        food_type = input('Please enter the type of food you are interested in (type "help" if you need examples!): ')
         if food_validity(food_type.lower()):
+            food_type = food_types[food_type]
             break
-        else: print("Not a valid food type, please try again.\n")
+        elif food_type.lower() == "help":
+            print(f'Here are the food types to pick from:')
+            for key in food_types:
+                print(f'{key}')
+        else: 
+            print("Not a valid food type, please try again.\n")
 
-
-    # run food type check to ensure valid
 
     print(f'\n[HOLD] Finding {food_type} in your zip code of {zip_code}\n')
     time.sleep(3)
+    results = find_restaurants(zip_code, food_type)
+    print(results)
     print(f'[HOLD] Found some restaurants! Let me rank them for you...\n')
     time.sleep(3)
 
