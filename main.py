@@ -35,7 +35,7 @@ while True:
     while True:
         food_type = input('Please enter the type of food you are interested in (type "help" if you need examples!): ')
         if food_validity(food_type.lower()):
-            food_type = food_types[food_type]
+            food_type = food_types[food_type.lower()]
             break
         elif food_type.lower() == "help":
             print(f'Here are the food types to pick from:')
@@ -46,10 +46,10 @@ while True:
 
 
     print(f'\n[HOLD] Finding {food_type} in your zip code of {zip_code}\n')
-    time.sleep(3)
+    time.sleep(2)
     results = find_restaurants(zip_code, food_type)
     print(f'[HOLD] Found some restaurants! Let me rank them for you...\n')
-    time.sleep(3)
+    time.sleep(2)
     print(f'Here are the top restaurants that we found: ')
     for idx, restaurant in enumerate(results["results"], start=1):
         name = restaurant.get("name", "N/A")
