@@ -1,4 +1,3 @@
-import google_maps_api
 import os
 from dotenv import load_dotenv
 from zip_code_conversion import converter
@@ -57,8 +56,6 @@ def find_restaurants(zip_code: int, food_type: str) -> dict:
             "rating": place.get("rating", None),
             "address": place.get("formattedAddress", None)
         })
-    
-    print(zip_code, food_type, results)
 
     # return a dict
     return {
